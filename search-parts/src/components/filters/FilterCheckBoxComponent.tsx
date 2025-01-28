@@ -78,6 +78,13 @@ export class FilterCheckBoxComponent extends React.Component<IFilterCheckBoxProp
             }
         };
 
+        let labelValue = filterValue.name;
+        if(filterValue.name.indexOf("i:0#") > -1) 
+        {
+            labelValue = filterValue.name.split("|")[1] + "(" + filterValue.name.split("|")[0] + ")";
+        }
+        
+
         if (this.props.isMulti) {
             renderInput = <Checkbox
                 styles={{
@@ -94,8 +101,10 @@ export class FilterCheckBoxComponent extends React.Component<IFilterCheckBoxProp
                 theme={this.props.themeVariant as ITheme}
                 defaultChecked={this.props.selected}
                 disabled={this.props.disabled}
-                title={filterValue.name}
-                label={filterValue.name}
+                title={filterValue.name} 
+                label=  {labelValue}
+                
+                
                 onChange={(ev, checked: boolean) => {
                     filterValue.selected = checked;
                     this.props.onChecked(this.props.filterName, filterValue);
